@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Telegram Login - Project 01</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f0f1a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #161726;
+      padding: 32px;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+    a.button {
+      display: inline-block;
+      margin-top: 24px;
+      background: #229ed9;
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .info {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Login dengan Telegram</h1>
+    <p>Project 01</p>
+    <a class="button" href="https://t.me/<bot_username>/start" target="_blank" rel="noopener">
+      Buka Telegram
+    </a>
+    <p class="info" id="status">Menunggu konfirmasi login...</p>
+  </div>
+
+  <script>
+  fetch('/api/me')
+    .then(r => r.json())
+    .then(d => {
+      if (d.authenticated) {
+        document.getElementById('status').textContent = 'Sudah login: ' + d.user.name;
+      }
+    })
+    .catch(() => {});
+  </script>
+</body>
+</html>
